@@ -20,4 +20,23 @@ public abstract class OrdenServicio implements ICalculable{
     protected OrdenServicio(String codigo, Cliente cliente, Modalidad modalidad) {
         this (codigo, cliente, LocalDate.now(), modalidad, Estado.PENDIENTE);
     }
+
+    public double calcularDescuento(){
+        double base = calcularValorBase();
+        if (base >= 30000){
+            return base * 0.10;
+        }
+        return 0;
+    }
+
+    public double calcularRecargo(){
+        double subtotal = calcularValorBase() - calcularDescuento();
+        if (modalidad == Modalidad.EXPRESS){
+            return subtotal * 0.20;
+        }
+        return 0;
+    }
+    public long calcularValorFinal(){
+        return Math.round(calcularValorBase() - calcularDescuento() + calcularRecargo());
+    }
 }
