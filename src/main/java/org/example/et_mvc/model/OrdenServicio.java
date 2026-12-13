@@ -40,7 +40,7 @@ public abstract class OrdenServicio implements ICalculable{
         return Math.round(calcularValorBase() - calcularDescuento() + calcularRecargo());
     }
 
-    private void validarPendiente(){
+    protected void validarPendiente(){
         if (estado == Estado.ENTREGADA){
             throw new IllegalStateException("La orden ya fue entregada y no se puede modificar.");
         }
