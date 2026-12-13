@@ -7,4 +7,6 @@ module org.example.et_mvc {
 
     opens org.example.et_mvc to javafx.fxml;
     exports org.example.et_mvc;
+    exports org.example.et_mvc.controller;
+    opens org.example.et_mvc.controller to javafx.fxml;
 }
