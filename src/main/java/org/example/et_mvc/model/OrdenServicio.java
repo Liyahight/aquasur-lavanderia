@@ -49,4 +49,35 @@ public abstract class OrdenServicio implements ICalculable{
         validarPendiente();
         estado = Estado.ENTREGADA;
     }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        validarPendiente();
+        this.cliente = cliente;
+    }
+
+    public LocalDate getFechaIngreso() {
+        return fechaIngreso;
+    }
+
+    public Modalidad getModalidad() {
+        return modalidad;
+    }
+
+    public void setModalidad(Modalidad modalidad) {
+        validarPendiente();
+        this.modalidad = modalidad;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
 }
