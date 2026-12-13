@@ -1,4 +1,4 @@
-package org.example.et_mvc;
+package org.example.et_mvc.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
