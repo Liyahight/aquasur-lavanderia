@@ -39,4 +39,14 @@ public abstract class OrdenServicio implements ICalculable{
     public long calcularValorFinal(){
         return Math.round(calcularValorBase() - calcularDescuento() + calcularRecargo());
     }
+
+    private void validarPendiente(){
+        if (estado == Estado.ENTREGADA){
+            throw new IllegalStateException("La orden ya fue entregada y no se puede modificar.");
+        }
+    }
+    public void marcarEntregada(){
+        validarPendiente();
+        estado = Estado.ENTREGADA;
+    }
 }
