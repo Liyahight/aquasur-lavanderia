@@ -2,7 +2,7 @@ package org.example.et_mvc.model;
 
 import java.time.LocalDate;
 
-public abstract class OrdenServicio {
+public abstract class OrdenServicio implements ICalculable{
     private final String codigo;
     private Cliente cliente;
     private final LocalDate fechaIngreso;
