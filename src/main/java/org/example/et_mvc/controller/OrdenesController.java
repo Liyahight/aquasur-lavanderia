@@ -144,4 +144,41 @@ public class OrdenesController {
             new Alert(Alert.AlertType.ERROR, "Error de base de datos: " + e.getMessage()).showAndWait();
         }
     }
+
+    @FXML
+    private void marcarEntregada() {
+        OrdenServicio seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            new Alert(Alert.AlertType.WARNING, "Selecciona una orden de la tabla.").showAndWait();
+            return;
+        }
+        try {
+            seleccionada.marcarEntregada();
+            repositorio.actualizar(seleccionada);
+            cargarOrdenes();
+        } catch (IllegalStateException e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "Error de base de datos: " + e.getMessage()).showAndWait();
+        }
+    }
+
+    @FXML
+    private void eliminar() {
+        OrdenServicio seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            new Alert(Alert.AlertType.WARNING, "Selecciona una orden de la tabla.").showAndWait();
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar la orden " + seleccionada.getCodigo() + "?");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            try {
+                repositorio.eliminar(seleccionada.getCodigo());
+                cargarOrdenes();
+            } catch (SQLException e) {
+                new Alert(Alert.AlertType.ERROR, "Error de base de datos: " + e.getMessage()).showAndWait();
+            }
+        }
+    }
 }
