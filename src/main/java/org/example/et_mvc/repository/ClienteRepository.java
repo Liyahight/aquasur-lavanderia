@@ -2,8 +2,6 @@ package org.example.et_mvc.repository;
 
 import org.example.et_mvc.dao.ClienteDAO;
 import org.example.et_mvc.model.Cliente;
-
-import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
 
