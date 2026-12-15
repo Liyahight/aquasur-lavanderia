@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.layout.*?>
-
+<?import javafx.scene.control.*?>
 
 <VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" >
+<TextField fx:id="txtBuscar" promptText="Buscar por RUT, nombres o apellidos"/>
+    <TableView fx:id="tablaClientes">
+        <columns>
+            <TableColumn fx:id="colRut" text="RUT"/>
+            <TableColumn fx:id="colNombres" text="Nombres"/>
+            <TableColumn fx:id="colApellidos" text="Apellidos"/>
+            <TableColumn fx:id="colTelefono" text="Telefono"/>
+            <TableColumn fx:id="colCorreo" text="Correo"/>
+        </columns>
+    </TableView>
+    <TextField fx:id="txtRut" promptText="RUT"/>
+    <TextField fx:id="txtNombres" promptText="Nombres"/>
+    <TextField fx:id="txtApellidos" promptText="Apellidos"/>
+    <TextField fx:id="txtTelefono" promptText="Telefono"/>
+    <TextField fx:id="txtCorreo" promptText="Correo"/>
 
+    <HBox spacing="10">
+        <Button text="Agregar"/>
+        <Button text="Modificar"/>
+        <Button text="Eliminar"/>
+        <Button text="Limpiar"/>
+    </HBox>
 </VBox>
