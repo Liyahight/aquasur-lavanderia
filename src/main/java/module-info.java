@@ -4,6 +4,9 @@ module org.example.et_mvc {
     requires java.sql;
 
     requires org.kordamp.bootstrapfx.core;
+    requires mysql.connector.j;
+    requires jdk.jdi;
+    requires java.desktop;
 
     opens org.example.et_mvc to javafx.fxml;
     exports org.example.et_mvc;
