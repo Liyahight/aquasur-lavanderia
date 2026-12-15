@@ -2,6 +2,7 @@ package org.example.et_mvc.controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -10,6 +11,7 @@ import org.example.et_mvc.model.Cliente;
 import org.example.et_mvc.repository.ClienteRepository;
 
 import java.sql.SQLException;
+import java.util.Locale;
 
 public class ClientesController {
     @FXML private TableView<Cliente> tablaClientes;
@@ -24,6 +26,8 @@ public class ClientesController {
     @FXML private TextField txtApellidos;
     @FXML private TextField txtTelefono;
     @FXML private TextField txtCorreo;
+    @FXML private TextField txtBuscar;
+    private FilteredList<Cliente> filtrados;
 
 
     private final ClienteRepository repositorio = new ClienteRepository(new ClienteDAOImpl());
@@ -37,7 +41,17 @@ public class ClientesController {
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("Telefono"));
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("Correo"));
 
-        tablaClientes.setItems(clientes);
+        filtrados = new FilteredList<>(clientes, c -> true);
+        tablaClientes.setItems(filtrados);
+
+        txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> {
+            String filtro = nuevo.trim().toLowerCase();
+            filtrados.setPredicate(c ->
+                    filtro.isEmpty()
+            || c.getRut().toLowerCase().contains(filtro)
+            || c.getNombres().toLowerCase().contains(filtro)
+            || c.getApellidos().toLowerCase().contains(filtro));
+        });
         cargarClientes();
 
         tablaClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) ->{
@@ -151,4 +165,5 @@ public class ClientesController {
         }
 
     }
+
 }
