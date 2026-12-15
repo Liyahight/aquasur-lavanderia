@@ -125,4 +125,30 @@ public class ClientesController {
             }
         }
     }
+
+    @FXML
+    private void modificar() {
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Seleccione un cliente de la tabla.");
+            return;
+        }
+        String nombres = txtNombres.getText().trim();
+        String apellidos = txtApellidos.getText().trim();
+        String telefono = txtTelefono.getText().trim();
+        String correo = txtCorreo.getText().trim();
+
+        if (nombres.isEmpty() || apellidos.isEmpty() || telefono.isEmpty() || correo.isEmpty()) {
+            mostrarError("Todos los campos son obligatorios.");
+            return;
+        }
+        try {
+            repositorio.actualizar(new Cliente(seleccionado.getRut(), nombres, apellidos, telefono, correo));
+            cargarClientes();
+            limpiar();
+        } catch (SQLException e) {
+            mostrarError("No se pudo modificar al cliente " + e.getMessage());
+        }
+
+    }
 }

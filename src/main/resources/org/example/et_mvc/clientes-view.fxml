@@ -22,7 +22,7 @@
 
     <HBox spacing="10">
         <Button text="Agregar" onAction="#agregar"/>
-        <Button text="Modificar"/>
+        <Button text="Modificar" onAction="#modificar"/>
         <Button text="Eliminar" onAction="#eliminar"/>
         <Button text="Limpiar" onAction="#limpiar"/>
     </HBox>
