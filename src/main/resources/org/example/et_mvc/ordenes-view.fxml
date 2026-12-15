@@ -9,6 +9,31 @@
 
     <Label text="Órdenes de servicio" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
+    <GridPane hgap="10" vgap="8">
+        <Label text="Cliente" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCliente" prefWidth="220" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Servicio" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbServicio" prefWidth="220" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Modalidad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbModalidad" prefWidth="220" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblPeso" text="Peso (kg)" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtPeso" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label fx:id="lblCategoria" text="Prenda" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbCategoria" prefWidth="150" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label fx:id="lblCantidad" text="Cantidad" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtCantidad" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Registrar" onAction="#registrar"/>
+        <Button text="Limpiar" onAction="#limpiar"/>
+    </HBox>
+
     <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colCodigo" text="Código"/>

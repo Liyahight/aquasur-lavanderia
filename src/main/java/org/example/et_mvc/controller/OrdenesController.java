@@ -4,13 +4,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
+import org.example.et_mvc.dao.ClienteDAOImpl;
 import org.example.et_mvc.dao.OrdenDAOImpl;
-import org.example.et_mvc.model.LavadoPeso;
-import org.example.et_mvc.model.OrdenServicio;
+import org.example.et_mvc.model.*;
 import org.example.et_mvc.repository.OrdenRepository;
+import org.example.et_mvc.repository.ClienteRepository;
 
 import java.sql.SQLException;
 
@@ -23,6 +22,17 @@ public class OrdenesController {
     @FXML private TableColumn<OrdenServicio, String> colModalidad;
     @FXML private TableColumn<OrdenServicio, String> colEstado;
     @FXML private TableColumn<OrdenServicio, String> colValor;
+    @FXML private ComboBox<Cliente> cmbCliente;
+    @FXML private ComboBox<String> cmbServicio;
+    @FXML private ComboBox<Modalidad> cmbModalidad;
+    @FXML private ComboBox<CategoriaPrenda> cmbCategoria;
+    @FXML private TextField txtPeso;
+    @FXML private TextField txtCantidad;
+    @FXML private Label lblPeso;
+    @FXML private Label lblCategoria;
+    @FXML private Label lblCantidad;
+
+    private final ClienteRepository repoClientes = new ClienteRepository(new ClienteDAOImpl());
 
     private final OrdenRepository repositorio = new OrdenRepository(new OrdenDAOImpl());
     private final ObservableList<OrdenServicio> ordenes = FXCollections.observableArrayList();
@@ -41,6 +51,9 @@ public class OrdenesController {
 
         tablaOrdenes.setItems(ordenes);
         cargarOrdenes();
+        cargarCombos();
+        actualizarCampos();
+        cmbServicio.valueProperty().addListener((obs, anterior, nuevo) -> actualizarCampos());
     }
     private void cargarOrdenes() {
         try {
@@ -50,5 +63,37 @@ public class OrdenesController {
                     "No se pudieron cargar las órdenes: " + e.getMessage());
             alerta.showAndWait();
         }
+    }
+
+    private void cargarCombos() {
+        cmbServicio.getItems().addAll("Por peso", "En seco");
+        cmbModalidad.getItems().setAll(Modalidad.values());
+        cmbCategoria.getItems().setAll(CategoriaPrenda.values());
+        try {
+            cmbCliente.getItems().setAll(repoClientes.listar());
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudieron cargar los clientes: " + e.getMessage()).showAndWait();
+        }
+    }
+
+    private void actualizarCampos() {
+        boolean esPeso = "Por peso".equals(cmbServicio.getValue());
+        boolean esSeco = "En seco".equals(cmbServicio.getValue());
+
+        lblPeso.setVisible(esPeso);
+        txtPeso.setVisible(esPeso);
+
+        lblCategoria.setVisible(esSeco);
+        cmbCategoria.setVisible(esSeco);
+        lblCantidad.setVisible(esSeco);
+        txtCantidad.setVisible(esSeco);
+    }
+
+    @FXML
+    private void registrar() {
+    }
+
+    @FXML
+    private void limpiar() {
     }
 }
