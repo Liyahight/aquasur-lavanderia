@@ -39,7 +39,20 @@ public class ClientesController {
 
         tablaClientes.setItems(clientes);
         cargarClientes();
+
+        tablaClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) ->{
+            if (seleccionado != null) {
+                txtRut.setText(seleccionado.getRut());
+                txtNombres.setText(seleccionado.getNombres());
+                txtApellidos.setText(seleccionado.getApellidos());
+                txtTelefono.setText(seleccionado.getTelefono());
+                txtCorreo.setText(seleccionado.getCorreo());
+                txtRut.setDisable(true);
+            }
+        });
     }
+
+
 
     private void cargarClientes(){
         try {
@@ -56,6 +69,8 @@ public class ClientesController {
         txtApellidos.clear();
         txtTelefono.clear();
         txtCorreo.clear();
+        txtRut.setDisable(false);
+        tablaClientes.getSelectionModel().clearSelection();
     }
 
     @FXML
@@ -88,5 +103,26 @@ public class ClientesController {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+
+    @FXML
+    private void eliminar(){
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if(seleccionado == null) {
+            mostrarError("Seleccione un cliente en la tabla.");
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setContentText("¿Eliminar al cliente " + seleccionado.getRut() + "?");
+
+        if (confirmacion.showAndWait().get() == ButtonType.OK){
+            try {
+                repositorio.eliminar(seleccionado.getRut());
+                cargarClientes();
+                limpiar();
+            }catch (SQLException e) {
+                mostrarError("No se pudo eliminar al cliente: " + e.getMessage());
+            }
+        }
     }
 }
