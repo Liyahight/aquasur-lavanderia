@@ -88,12 +88,60 @@ public class OrdenesController {
         lblCantidad.setVisible(esSeco);
         txtCantidad.setVisible(esSeco);
     }
-
-    @FXML
-    private void registrar() {
+    private String generarCodigo() {
+        int maximo = 0;
+        for (OrdenServicio o : ordenes) {
+            int numero = Integer.parseInt(o.getCodigo().substring(3));
+            if (numero > maximo) {
+                maximo = numero;
+            }
+        }
+        return String.format("AQ-%03d", maximo + 1);
     }
 
     @FXML
     private void limpiar() {
+        cmbCliente.setValue(null);
+        cmbServicio.setValue(null);
+        cmbModalidad.setValue(null);
+        cmbCategoria.setValue(null);
+        txtPeso.clear();
+        txtCantidad.clear();
+    }
+
+    @FXML
+    private void registrar() {
+        if (cmbCliente.getValue() == null || cmbServicio.getValue() == null || cmbModalidad.getValue() == null) {
+            new Alert(Alert.AlertType.WARNING, "Debes elegir cliente, servicio y modalidad.").showAndWait();
+            return;
+        }
+        try {
+            String codigo = generarCodigo();
+            OrdenServicio orden;
+
+            if ("Por peso".equals(cmbServicio.getValue())) {
+                double peso = Double.parseDouble(txtPeso.getText().trim());
+                orden = new LavadoPeso(codigo, cmbCliente.getValue(), cmbModalidad.getValue(), peso);
+            } else {
+                if (cmbCategoria.getValue() == null) {
+                    new Alert(Alert.AlertType.WARNING, "Debes elegir la prenda.").showAndWait();
+                    return;
+                }
+                int cantidad = Integer.parseInt(txtCantidad.getText().trim());
+                orden = new LavadoSeco(codigo, cmbCliente.getValue(), cmbModalidad.getValue(),
+                        cmbCategoria.getValue(), cantidad);
+            }
+
+            repositorio.agregar(orden);
+            cargarOrdenes();
+            limpiar();
+
+        } catch (NumberFormatException e) {
+            new Alert(Alert.AlertType.ERROR, "Peso o cantidad no son números válidos.").showAndWait();
+        } catch (IllegalArgumentException e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "Error de base de datos: " + e.getMessage()).showAndWait();
+        }
     }
 }
