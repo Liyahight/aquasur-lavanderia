@@ -54,6 +54,11 @@ public class OrdenesController {
         cargarCombos();
         actualizarCampos();
         cmbServicio.valueProperty().addListener((obs, anterior, nuevo) -> actualizarCampos());
+        tablaOrdenes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, nueva) -> {
+            if (nueva != null) {
+                cargarEnFormulario(nueva);
+            }
+        });
     }
     private void cargarOrdenes() {
         try {
@@ -180,5 +185,26 @@ public class OrdenesController {
                 new Alert(Alert.AlertType.ERROR, "Error de base de datos: " + e.getMessage()).showAndWait();
             }
         }
+    }
+
+    private void cargarEnFormulario(OrdenServicio o) {
+        for (Cliente c : cmbCliente.getItems()) {
+            if (c.getRut().equals(o.getCliente().getRut())) {
+                cmbCliente.setValue(c);
+            }
+        }
+        cmbModalidad.setValue(o.getModalidad());
+
+        if (o instanceof LavadoPeso) {
+            LavadoPeso lp = (LavadoPeso) o;
+            cmbServicio.setValue("Por peso");
+            txtPeso.setText(String.valueOf(lp.getPeso()));
+        } else {
+            LavadoSeco ls = (LavadoSeco) o;
+            cmbServicio.setValue("En seco");
+            cmbCategoria.setValue(ls.getCategoria());
+            txtCantidad.setText(String.valueOf(ls.getCantidad()));
+        }
+
     }
 }
