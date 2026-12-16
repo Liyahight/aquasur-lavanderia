@@ -1,3 +1,4 @@
+DROP DATABASE IF EXISTS aquasur;
 CREATE DATABASE aquasur;
        USE aquasur;
 
