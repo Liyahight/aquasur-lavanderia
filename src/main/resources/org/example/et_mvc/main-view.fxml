@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+        <Tab text="Órdenes de servicio">
+            <content>
+                <fx:include source="ordenes-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab text="Clientes">
+            <content>
+                <fx:include source="clientes-view.fxml"/>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>
