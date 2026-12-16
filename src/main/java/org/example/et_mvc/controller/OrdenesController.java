@@ -31,6 +31,10 @@ public class OrdenesController {
     @FXML private Label lblPeso;
     @FXML private Label lblCategoria;
     @FXML private Label lblCantidad;
+    @FXML private Label lblBase;
+    @FXML private Label lblDescuento;
+    @FXML private Label lblRecargo;
+    @FXML private Label lblFinal;
 
     private final ClienteRepository repoClientes = new ClienteRepository(new ClienteDAOImpl());
 
@@ -242,6 +246,7 @@ public class OrdenesController {
             cmbCategoria.setValue(ls.getCategoria());
             txtCantidad.setText(String.valueOf(ls.getCantidad()));
         }
+        mostrarCobro(o);
 
     }
     private void cargarClientes() {
@@ -258,5 +263,11 @@ public class OrdenesController {
         } catch (SQLException e) {
             new Alert(Alert.AlertType.ERROR, "No se pudieron cargar los clientes: " + e.getMessage()).showAndWait();
         }
+    }
+    private void mostrarCobro(OrdenServicio o) {
+        lblBase.setText("Valor base: $" + Math.round(o.calcularValorBase()));
+        lblDescuento.setText("Descuento: $" + Math.round(o.calcularDescuento()));
+        lblRecargo.setText("Recargo exprés: $" + Math.round(o.calcularRecargo()));
+        lblFinal.setText("Valor final: $" + o.calcularValorFinal());
     }
 }

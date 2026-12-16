@@ -37,6 +37,13 @@
         <Button text="Modificar" onAction="#modificar"/>
     </HBox>
 
+    <HBox spacing="20">
+        <Label fx:id="lblBase" text="Valor base: $0"/>
+        <Label fx:id="lblDescuento" text="Descuento: $0"/>
+        <Label fx:id="lblRecargo" text="Recargo exprés: $0"/>
+        <Label fx:id="lblFinal" text="Valor final: $0" style="-fx-font-weight: bold;"/>
+    </HBox>
+
     <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colCodigo" text="Código"/>
