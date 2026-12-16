@@ -34,6 +34,7 @@
         <Button text="Limpiar" onAction="#limpiar"/>
         <Button text="Marcar entregada" onAction="#marcarEntregada"/>
         <Button text="Eliminar" onAction="#eliminar"/>
+        <Button text="Modificar" onAction="#modificar"/>
     </HBox>
 
     <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">

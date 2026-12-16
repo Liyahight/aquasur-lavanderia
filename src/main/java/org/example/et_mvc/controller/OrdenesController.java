@@ -169,6 +169,45 @@ public class OrdenesController {
     }
 
     @FXML
+    private void modificar() {
+        OrdenServicio seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            new Alert(Alert.AlertType.WARNING, "Selecciona una orden de la tabla.").showAndWait();
+            return;
+        }
+        if (cmbCliente.getValue() == null || cmbModalidad.getValue() == null) {
+            new Alert(Alert.AlertType.WARNING, "Debes elegir cliente y modalidad.").showAndWait();
+            return;
+        }
+        try {
+            seleccionada.setCliente(cmbCliente.getValue());
+            seleccionada.setModalidad(cmbModalidad.getValue());
+
+            if (seleccionada instanceof LavadoPeso) {
+                LavadoPeso lp = (LavadoPeso) seleccionada;
+                lp.setPeso(Double.parseDouble(txtPeso.getText().trim()));
+            } else {
+                LavadoSeco ls = (LavadoSeco) seleccionada;
+                ls.setCategoria(cmbCategoria.getValue());
+                ls.setCantidad(Integer.parseInt(txtCantidad.getText().trim()));
+            }
+
+            repositorio.actualizar(seleccionada);
+            cargarOrdenes();
+            limpiar();
+
+        } catch (NumberFormatException e) {
+            new Alert(Alert.AlertType.ERROR, "Peso o cantidad no son números válidos.").showAndWait();
+        } catch (IllegalStateException e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        } catch (IllegalArgumentException e) {
+            new Alert(Alert.AlertType.ERROR, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "Error de base de datos: " + e.getMessage()).showAndWait();
+        }
+    }
+
+    @FXML
     private void eliminar() {
         OrdenServicio seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
