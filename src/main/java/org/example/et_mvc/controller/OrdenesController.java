@@ -3,6 +3,8 @@ package org.example.et_mvc.controller;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.example.et_mvc.dao.ClienteDAOImpl;
@@ -35,11 +37,15 @@ public class OrdenesController {
     @FXML private Label lblDescuento;
     @FXML private Label lblRecargo;
     @FXML private Label lblFinal;
+    @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cmbFiltroEstado;
+    @FXML private Label lblContador;
 
     private final ClienteRepository repoClientes = new ClienteRepository(new ClienteDAOImpl());
 
     private final OrdenRepository repositorio = new OrdenRepository(new OrdenDAOImpl());
     private final ObservableList<OrdenServicio> ordenes = FXCollections.observableArrayList();
+    private final FilteredList<OrdenServicio> filtradas = new FilteredList<>(ordenes, o -> true);
 
     @FXML
     public void initialize() {
@@ -53,7 +59,15 @@ public class OrdenesController {
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().name()));
         colValor.setCellValueFactory(c -> new SimpleStringProperty("$" + c.getValue().calcularValorFinal()));
 
-        tablaOrdenes.setItems(ordenes);
+        SortedList<OrdenServicio> ordenadas = new SortedList<>(filtradas);
+        ordenadas.comparatorProperty().bind(tablaOrdenes.comparatorProperty());
+        tablaOrdenes.setItems(ordenadas);
+
+        cmbFiltroEstado.getItems().addAll("Todos", "PENDIENTE", "ENTREGADA");
+        cmbFiltroEstado.setValue("Todos");
+        txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltros());
+        cmbFiltroEstado.valueProperty().addListener((obs, anterior, nuevo) -> aplicarFiltros());
+        cmbCliente.setOnShowing(e -> cargarClientes());
         cargarOrdenes();
         cargarCombos();
         actualizarCampos();
@@ -63,11 +77,11 @@ public class OrdenesController {
                 cargarEnFormulario(nueva);
             }
         });
-        cmbCliente.setOnShowing(e -> cargarClientes());
     }
     private void cargarOrdenes() {
         try {
             ordenes.setAll(repositorio.listar());
+            actualizarContador();
         } catch (SQLException e) {
             Alert alerta = new Alert(Alert.AlertType.ERROR,
                     "No se pudieron cargar las órdenes: " + e.getMessage());
@@ -269,5 +283,27 @@ public class OrdenesController {
         lblDescuento.setText("Descuento: $" + Math.round(o.calcularDescuento()));
         lblRecargo.setText("Recargo exprés: $" + Math.round(o.calcularRecargo()));
         lblFinal.setText("Valor final: $" + o.calcularValorFinal());
+    }
+    private void aplicarFiltros() {
+        String texto = (txtBuscar.getText() == null) ? "" : txtBuscar.getText().trim().toLowerCase();
+        String estado = cmbFiltroEstado.getValue();
+
+        filtradas.setPredicate(o -> {
+            boolean coincideTexto = o.getCodigo().toLowerCase().contains(texto)
+                    || o.getCliente().getNombres().toLowerCase().contains(texto)
+                    || o.getCliente().getApellidos().toLowerCase().contains(texto);
+            boolean coincideEstado = estado == null || "Todos".equals(estado)
+                    || o.getEstado().name().equals(estado);
+            return coincideTexto && coincideEstado;
+        });
+        actualizarContador();
+    }
+
+    private void actualizarContador() {
+        long total = 0;
+        for (OrdenServicio o : filtradas) {
+            total += o.calcularValorFinal();
+        }
+        lblContador.setText(filtradas.size() + " órdenes visualizadas · Total: $" + total);
     }
 }

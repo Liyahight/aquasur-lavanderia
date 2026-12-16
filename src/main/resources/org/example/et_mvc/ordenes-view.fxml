@@ -44,6 +44,11 @@
         <Label fx:id="lblFinal" text="Valor final: $0" style="-fx-font-weight: bold;"/>
     </HBox>
 
+    <HBox spacing="10">
+        <TextField fx:id="txtBuscar" promptText="Buscar por código, nombres o apellidos" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="cmbFiltroEstado" prefWidth="150"/>
+    </HBox>
+
     <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colCodigo" text="Código"/>
@@ -55,4 +60,5 @@
             <TableColumn fx:id="colValor" text="Valor final"/>
         </columns>
     </TableView>
+    <Label fx:id="lblContador" text="0 órdenes visualizadas"/>
 </VBox>
