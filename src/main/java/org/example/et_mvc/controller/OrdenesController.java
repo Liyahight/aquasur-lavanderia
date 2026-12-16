@@ -59,6 +59,7 @@ public class OrdenesController {
                 cargarEnFormulario(nueva);
             }
         });
+        cmbCliente.setOnShowing(e -> cargarClientes());
     }
     private void cargarOrdenes() {
         try {
@@ -74,11 +75,8 @@ public class OrdenesController {
         cmbServicio.getItems().addAll("Por peso", "En seco");
         cmbModalidad.getItems().setAll(Modalidad.values());
         cmbCategoria.getItems().setAll(CategoriaPrenda.values());
-        try {
-            cmbCliente.getItems().setAll(repoClientes.listar());
-        } catch (SQLException e) {
-            new Alert(Alert.AlertType.ERROR, "No se pudieron cargar los clientes: " + e.getMessage()).showAndWait();
-        }
+
+        cargarClientes();
     }
 
     private void actualizarCampos() {
@@ -245,5 +243,20 @@ public class OrdenesController {
             txtCantidad.setText(String.valueOf(ls.getCantidad()));
         }
 
+    }
+    private void cargarClientes() {
+        String rutSeleccionado = (cmbCliente.getValue() == null) ? null : cmbCliente.getValue().getRut();
+        try {
+            cmbCliente.getItems().setAll(repoClientes.listar());
+            if (rutSeleccionado != null) {
+                for (Cliente c : cmbCliente.getItems()) {
+                    if (c.getRut().equals(rutSeleccionado)) {
+                        cmbCliente.setValue(c);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "No se pudieron cargar los clientes: " + e.getMessage()).showAndWait();
+        }
     }
 }
